@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caso Aurora — Interrogatório</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Video layer ── -->
+  <div class="video-wrap">
+    <video id="videoA" autoplay muted playsinline></video>
+    <video id="videoB"        muted playsinline></video>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+    <!-- Camera HUD -->
+    <div class="cam-hud">
+      <span class="cam-rec">● REC</span>
+      <span class="cam-label">CAM 02 · SALA DE INTERROGATÓRIO</span>
+    </div>
+  </div>
+
+  <!-- ── Left sidebar: case file ── -->
+  <aside class="case-file" id="caseFile">
+    <div class="case-header">
+      <div class="case-stamp">CONFIDENCIAL</div>
+      <div class="case-title" data-i18n="caseTitle">CASO AURORA</div>
+      <div class="case-sub" data-i18n="suspect">Suspeita: Lúcia Menezes</div>
+    </div>
+    <ul class="evidence-list" id="evidenceList"></ul>
+    <button class="btn-reset" id="resetBtn" data-i18n="reset">↺ Reiniciar</button>
+  </aside>
+
+  <!-- ── Top-right: language + counter ── -->
+  <div class="top-right">
+    <div class="progress-counter">
+      <span id="progressCount">0</span><span>/12</span>
+    </div>
+    <div class="lang-selector">
+      <button class="lang-btn active" data-lang="pt">PT</button>
+      <button class="lang-btn"        data-lang="en">EN</button>
+    </div>
+  </div>
+
+  <!-- ── Status toast ── -->
+  <div class="toast" id="toast"><span id="toastText"></span></div>
+
+  <!-- ── Bottom controls ── -->
+  <div class="controls" id="controls">
+
+    <!-- Question picker -->
+    <div class="question-row">
+      <select id="questionSelect">
+        <option value="" data-i18n="selectPlaceholder">— Selecione uma pergunta —</option>
+      </select>
+    </div>
+
+    <!-- Text + mic row -->
+    <div class="input-row">
+      <input
+        type="text"
+        id="textInput"
+        autocomplete="off"
+        spellcheck="false"
+        data-i18n-placeholder="inputPlaceholder"
+        placeholder="Digite sua pergunta…"
+      />
+      <button id="sendBtn"  class="btn-icon btn-send" title="Enviar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+      <button id="micBtn" class="btn-icon btn-mic" title="Segurar para falar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8"  y1="23" x2="16" y2="23"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
